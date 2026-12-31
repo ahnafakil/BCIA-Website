@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Insurance Quote Forms | BCIA Insurance Agency</title>
+<meta name="description" content="Complete a detailed Auto, Home, Commercial, Business, or Life insurance quote intake form with Best Choice Insurance Agency in Warren, Michigan.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --red:#B71C1C;
+  --red-light:#D32F2F;
+  --red-dark:#7F0000;
+  --black:#111111;
+  --white:#ffffff;
+  --gray:#f5f5f5;
+  --gray-soft:#fafafa;
+  --gray-mid:#e0e0e0;
+  --gray-dark:#555555;
+  --green:#1b5e20;
+  --green-bg:#edf7ed;
+  --error-bg:#fdecea;
+  --font-display:'Playfair Display',Georgia,serif;
+  --font-body:'DM Sans',system-ui,sans-serif;
+}
+html{scroll-behavior:smooth}
+body{font-family:var(--font-body);color:var(--black);background:var(--gray);line-height:1.6;overflow-x:hidden}
+
+/* Header */
+.site-header{position:fixed;top:0;left:0;width:100%;z-index:100;background:rgba(255,255,255,.97);backdrop-filter:blur(12px);border-bottom:1px solid var(--gray-mid);transition:box-shadow .3s}
+.site-header.scrolled{box-shadow:0 2px 20px rgba(0,0,0,.08)}
+.header-inner{max-width:1200px;margin:0 auto;padding:0 24px;display:flex;align-items:center;justify-content:space-between;height:72px}
+.logo{display:flex;align-items:center;text-decoration:none}
+.logo-svg{height:44px;width:auto}
+nav{display:flex;align-items:center;gap:24px}
+nav a{text-decoration:none;color:var(--black);font-size:.9rem;font-weight:600;position:relative;transition:color .2s}
+nav a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--red);transition:width .25s}
+nav a:hover,nav a.active{color:var(--red)}
+nav a:hover::after,nav a.active::after{width:100%}
+nav a.btn::after{display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 26px;border-radius:6px;font-weight:700;font-size:.9rem;text-decoration:none;transition:all .25s;cursor:pointer;border:none;font-family:var(--font-body)}
+.btn-red{background:var(--red);color:var(--white)}
+.btn-red:hover{background:var(--red-dark);transform:translateY(-1px);box-shadow:0 6px 20px rgba(183,28,28,.3)}
+.btn-red:disabled{opacity:.65;cursor:not-allowed;transform:none;box-shadow:none}
+.btn-outline{border:2px solid var(--red);color:var(--red);background:transparent}
+.btn-outline:hover{background:var(--red);color:var(--white)}
+.btn-subtle{background:var(--gray);color:var(--black);border:1px solid var(--gray-mid);padding:9px 16px;font-size:.85rem}
+.btn-subtle:hover{border-color:var(--red);color:var(--red);background:var(--white)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:6px}
+.hamburger span{display:block;width:26px;height:2.5px;background:var(--black);border-radius:2px;transition:all .3s}
+
+/* Page Hero */
+.forms-hero{margin-top:72px;position:relative;padding:64px 24px 80px;background:linear-gradient(135deg,#0a0a0a 0%,#1a1a1a 45%,var(--red-dark) 100%);color:var(--white);overflow:hidden}
+.forms-hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 75% 40%,rgba(183,28,28,.22) 0%,transparent 65%)}
+.hero-inner{max-width:1100px;margin:0 auto;position:relative;z-index:1;display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:center}
+.eyebrow{font-size:.78rem;font-weight:700;text-transform:uppercase;letter-spacing:.16em;color:#ff8a80;margin-bottom:10px}
+.forms-hero h1{font-family:var(--font-display);font-size:clamp(2rem,4vw,3.1rem);font-weight:900;line-height:1.12;margin-bottom:14px}
+.forms-hero p{color:rgba(255,255,255,.8);font-size:1.02rem;max-width:600px}
+.hero-help-card{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:22px 24px;backdrop-filter:blur(8px)}
+.hero-help-card h3{font-family:var(--font-display);font-size:1.15rem;margin-bottom:8px;color:var(--white)}
+.hero-help-card p{font-size:.88rem;color:rgba(255,255,255,.78);margin-bottom:14px}
+.hero-contact-links{display:flex;flex-direction:column;gap:8px;font-size:.9rem}
+.hero-contact-links a{color:var(--white);text-decoration:none;font-weight:600;display:inline-flex;align-items:center;gap:8px}
+.hero-contact-links a:hover{color:#ff8a80}
+
+/* Main Container */
+.forms-main{max-width:1100px;margin:-36px auto 80px;padding:0 24px;position:relative;z-index:2}
+
+/* Form Selector Bar */
+.selector-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:12px;margin-bottom:28px}
+.tab-btn{background:var(--white);border:2px solid var(--gray-mid);border-radius:12px;padding:18px 14px;text-align:left;cursor:pointer;transition:all .2s;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 16px rgba(0,0,0,.06);font-family:var(--font-body)}
+.tab-btn:hover{border-color:var(--red-light);transform:translateY(-2px)}
+.tab-btn.active{border-color:var(--red);background:var(--red);color:var(--white);box-shadow:0 10px 26px rgba(183,28,28,.28)}
+.tab-icon{width:36px;height:36px;border-radius:9px;background:rgba(183,28,28,.1);color:var(--red);display:flex;align-items:center;justify-content:center;margin-bottom:4px}
+.tab-btn.active .tab-icon{background:rgba(255,255,255,.18);color:var(--white)}
+.tab-title{font-weight:700;font-size:.95rem;line-height:1.2}
+.tab-desc{font-size:.78rem;color:var(--gray-dark);line-height:1.35}
+.tab-btn.active .tab-desc{color:rgba(255,255,255,.85)}
+
+/* Form Card */
+.form-panel{display:none;background:var(--white);border-radius:16px;border:1px solid var(--gray-mid);box-shadow:0 8px 32px rgba(0,0,0,.06);overflow:hidden}
+.form-panel.active{display:block;animation:panelFade .25s ease}
+@keyframes panelFade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.panel-header{padding:28px 34px;border-bottom:1px solid var(--gray-mid);background:var(--gray-soft);display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap}
+.panel-header h2{font-family:var(--font-display);font-size:1.65rem;font-weight:900;color:var(--black);margin-bottom:4px}
+.panel-header p{color:var(--gray-dark);font-size:.92rem}
+.panel-badge{font-size:.78rem;font-weight:700;color:var(--red);background:rgba(183,28,28,.08);padding:6px 14px;border-radius:999px;white-space:nowrap}
+.panel-body{padding:32px 34px 38px}
+
+/* Form Sections */
+.form-section{margin-bottom:32px;padding-bottom:28px;border-bottom:1px solid var(--gray-mid)}
+.form-section:last-of-type{margin-bottom:24px;padding-bottom:0;border-bottom:none}
+.form-section-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.form-section-title{font-family:var(--font-display);font-size:1.18rem;font-weight:700;color:var(--black);display:flex;align-items:center;gap:10px}
+.step-num{width:26px;height:26px;border-radius:50%;background:var(--red);color:var(--white);font-family:var(--font-body);font-size:.8rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;flex-shrink:0}
+.field-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.field-grid.cols-3{grid-template-columns:repeat(3,1fr)}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+.field label{font-size:.84rem;font-weight:600;color:#222}
+.field label .req{color:var(--red);margin-left:2px}
+.field input,.field select,.field textarea{width:100%;padding:11px 14px;border:1px solid #d4d4d4;border-radius:8px;font-family:var(--font-body);font-size:.93rem;color:var(--black);background:var(--white);transition:border-color .2s,box-shadow .2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 3px rgba(183,28,28,.12)}
+.field textarea{resize:vertical;min-height:92px}
+.field-hint{font-size:.76rem;color:var(--gray-dark)}
+
+/* Checkbox grid */
+.check-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.check-item{display:flex;align-items:center;gap:10px;padding:10px 13px;border:1px solid var(--gray-mid);border-radius:8px;cursor:pointer;transition:border-color .2s,background .2s;font-size:.88rem;font-weight:500;user-select:none}
+.check-item:hover{border-color:var(--red);background:var(--gray-soft)}
+.check-item input[type="checkbox"]{width:17px;height:17px;accent-color:var(--red);cursor:pointer;flex-shrink:0}
+
+/* Repeatable Blocks (Vehicles / Drivers) */
+.repeat-list{display:flex;flex-direction:column;gap:16px}
+.repeat-card{border:1px solid var(--gray-mid);border-radius:12px;padding:18px 20px;background:var(--gray-soft)}
+.repeat-card-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.repeat-card-head strong{font-size:.92rem;color:var(--black)}
+.remove-btn{background:none;border:none;color:var(--red);font-size:.82rem;font-weight:700;cursor:pointer;padding:4px 8px;border-radius:4px}
+.remove-btn:hover{background:rgba(183,28,28,.08)}
+
+/* Submit Row & Feedback */
+.consent-note{font-size:.82rem;color:var(--gray-dark);margin-bottom:18px;background:var(--gray-soft);border:1px solid var(--gray-mid);padding:12px 16px;border-radius:8px}
+.submit-row{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.form-status{display:none;margin-top:20px;padding:18px 20px;border-radius:10px;font-size:.93rem}
+.form-status.success{display:block;background:var(--green-bg);color:var(--green);border:1px solid #b7dfb9}
+.form-status.error{display:block;background:var(--error-bg);color:var(--red-dark);border:1px solid #f5c2c0}
+.form-status h4{font-size:1rem;margin-bottom:4px}
+
+/* Trust strip */
+.trust-strip{margin-top:28px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.trust-item{background:var(--white);border:1px solid var(--gray-mid);border-radius:12px;padding:18px 20px}
+.trust-item strong{display:block;font-size:.95rem;margin-bottom:4px;color:var(--black)}
+.trust-item span{font-size:.84rem;color:var(--gray-dark)}
+
+/* Footer */
+.site-footer{background:var(--black);color:rgba(255,255,255,.7);padding:60px 24px 32px}
+.footer-inner{max-width:1200px;margin:0 auto;display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:40px}
+.footer-brand p{font-size:.9rem;margin-top:12px;max-width:280px}
+.footer-col h4{color:var(--white);font-size:.85rem;text-transform:uppercase;letter-spacing:.1em;margin-bottom:16px}
+.footer-col a{display:block;color:rgba(255,255,255,.6);text-decoration:none;font-size:.9rem;margin-bottom:10px;transition:color .2s}
+.footer-col a:hover{color:var(--white)}
+.footer-bottom{max-width:1200px;margin:40px auto 0;padding-top:24px;border-top:1px solid rgba(255,255,255,.1);text-align:center;font-size:.8rem;color:rgba(255,255,255,.4)}
+
+@media(max-width:960px){
+  .hero-inner{grid-template-columns:1fr}
+  .selector-grid{grid-template-columns:repeat(3,1fr)}
+  .field-grid.cols-3{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:768px){
+  .hamburger{display:flex}
+  nav{position:fixed;top:72px;left:0;width:100%;background:var(--white);flex-direction:column;padding:24px;gap:16px;transform:translateY(-120%);transition:transform .3s;border-bottom:1px solid var(--gray-mid)}
+  nav.open{transform:translateY(0)}
+  .selector-grid{grid-template-columns:repeat(2,1fr)}
+  .panel-header,.panel-body{padding:22px 20px}
+  .field-grid,.field-grid.cols-3{grid-template-columns:1fr}
+  .trust-strip{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+  .selector-grid{grid-template-columns:1fr}
+  .footer-inner{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header" id="header">
+  <div class="header-inner">
+    <a href="index.html" class="logo" aria-label="BCIA Home">
+      <svg viewBox="0 0 140 52" xmlns="http://www.w3.org/2000/svg" class="logo-svg">
+        <path d="M30 10 C50 -4, 90 -4, 110 10" stroke="#B71C1C" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <text x="35" y="40" font-family="'Playfair Display',Georgia,serif" font-size="32" font-weight="900" fill="#111" letter-spacing="2">BCIA</text>
+      </svg>
+    </a>
+    <nav id="nav">
+      <a href="index.html#services">Services</a>
+      <a href="index.html#about">About</a>
+      <a href="index.html#carriers">Partners</a>
+      <a href="index.html#testimonials">Testimonials</a>
+      <a href="index.html#faq">FAQ</a>
+      <a href="forms.html" class="active">Forms</a>
+      <a href="index.html#contact">Contact</a>
+      <a href="index.html#quote" class="btn btn-red">Quick Quote</a>
+    </nav>
+    <button class="hamburger" id="menuBtn" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<section class="forms-hero">
+  <div class="hero-inner">
+    <div>
+      <p class="eyebrow">Best Choice Insurance Agency &bull; Michigan</p>
+      <h1>Detailed Quote Intake Forms</h1>
+      <p>Select your insurance type below and share your coverage details. Our licensed independent agents compare rates across 11+ trusted carriers and get back to you promptly.</p>
+    </div>
+    <div class="hero-help-card">
+      <h3>Prefer to Quote by Phone?</h3>
+      <p>Speak directly with Shipu Jaigirdar and our Warren, MI team for fast assistance.</p>
+      <div class="hero-contact-links">
+        <a href="tel:5868714256">Phone: (586) 871-4256</a>
+        <a href="mailto:bcia28772@gmail.com">Email: bcia28772@gmail.com</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main class="forms-main">
+  <!-- Form Selector -->
+  <div class="selector-grid" role="tablist" aria-label="Insurance Quote Forms">
+    <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-form="auto" id="tab-auto">
+      <span class="tab-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5v5z"/><circle cx="7.5" cy="17.5" r="1.5"/><circle cx="16.5" cy="17.5" r="1.5"/></svg>
+      </span>
+      <span class="tab-title">Auto Insurance</span>
+      <span class="tab-desc">Personal vehicles, drivers &amp; MI no-fault</span>
+    </button>
+
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-form="home" id="tab-home">
+      <span class="tab-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+      </span>
+      <span class="tab-title">Home Insurance</span>
+      <span class="tab-desc">Homeowners, condo &amp; landlord coverage</span>
+    </button>
+
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-form="commercial" id="tab-commercial">
+      <span class="tab-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="10" height="17" rx="1"/><rect x="13" y="9" width="8" height="12" rx="1"/><path d="M7 8h2M7 12h2M7 16h2M16 13h2M16 17h2"/></svg>
+      </span>
+      <span class="tab-title">Commercial Insurance</span>
+      <span class="tab-desc">Property, fleets, liability &amp; workers' comp</span>
+    </button>
+
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-form="business" id="tab-business">
+      <span class="tab-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2"/><path d="M3 12h18"/></svg>
+      </span>
+      <span class="tab-title">Business Insurance</span>
+      <span class="tab-desc">BOP, general liability &amp; small business</span>
+    </button>
+
+    <button type="button" class="tab-btn" role="tab" aria-selected="false" data-form="life" id="tab-life">
+      <span class="tab-icon" aria-hidden="true">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.2C1.6 8.4 3.8 5 7.2 5c1.9 0 3.6 1 4.8 2.5C13.2 6 14.9 5 16.8 5 20.2 5 22.4 8.4 21 11.8 19 16.5 12 21 12 21z"/></svg>
+      </span>
+      <span class="tab-title">Life Insurance</span>
+      <span class="tab-desc">Term, whole life &amp; family protection</span>
+    </button>
+  </div>
+
+  <!-- ===================== 1. AUTO INSURANCE FORM ===================== -->
+  <section class="form-panel active" id="panel-auto" role="tabpanel" aria-labelledby="tab-auto">
+    <div class="panel-header">
+      <div>
+        <h2>Auto Insurance Quote Intake</h2>
+        <p>Provide driver, vehicle, and Michigan coverage details so we can shop multiple carriers for you.</p>
+      </div>
+      <span class="panel-badge">Michigan Auto Quote</span>
+    </div>
+    <div class="panel-body">
+      <form class="intake-form" action="https://formsubmit.co/bcia28772@gmail.com" method="POST" data-form-label="Auto Insurance Quote">
+        <input type="hidden" name="_subject" value="New Auto Insurance Quote Request - BCIA Website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Form Type" value="Auto Insurance Quote Intake">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">1</span>Applicant Information</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="auto-name">Full Name <span class="req">*</span></label>
+              <input id="auto-name" name="Applicant Full Name" type="text" placeholder="Jane Doe" required>
+            </div>
+            <div class="field">
+              <label for="auto-dob">Date of Birth <span class="req">*</span></label>
+              <input id="auto-dob" name="Applicant Date of Birth" type="date" required>
+            </div>
+            <div class="field">
+              <label for="auto-phone">Phone Number <span class="req">*</span></label>
+              <input id="auto-phone" name="Phone Number" type="tel" placeholder="(586) 555-0199" required>
+            </div>
+            <div class="field">
+              <label for="auto-email">Email Address <span class="req">*</span></label>
+              <input id="auto-email" name="Email Address" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field full">
+              <label for="auto-address">Street Address <span class="req">*</span></label>
+              <input id="auto-address" name="Street Address" type="text" placeholder="1234 Main St" required>
+            </div>
+            <div class="field">
+              <label for="auto-city">City <span class="req">*</span></label>
+              <input id="auto-city" name="City" type="text" placeholder="Warren" required>
+            </div>
+            <div class="field">
+              <label for="auto-zip">ZIP Code <span class="req">*</span></label>
+              <input id="auto-zip" name="ZIP Code" type="text" placeholder="48092" required>
+            </div>
+            <div class="field">
+              <label for="auto-marital">Marital Status</label>
+              <select id="auto-marital" name="Marital Status">
+                <option value="">Select...</option>
+                <option>Single</option>
+                <option>Married</option>
+                <option>Domestic Partner</option>
+                <option>Divorced / Widowed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="auto-residence">Home Ownership</label>
+              <select id="auto-residence" name="Residence Status">
+                <option value="">Select...</option>
+                <option>Own Home</option>
+                <option>Rent / Lease</option>
+                <option>Live with Family</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">2</span>Vehicles to Insure</h3>
+            <button type="button" class="btn btn-subtle" id="addVehicleBtn">+ Add Another Vehicle</button>
+          </div>
+          <div class="repeat-list" id="vehicleList">
+            <div class="repeat-card" data-repeat-item>
+              <div class="repeat-card-head">
+                <strong>Vehicle #1</strong>
+              </div>
+              <div class="field-grid cols-3">
+                <div class="field">
+                  <label>Year <span class="req">*</span></label>
+                  <input name="Vehicle 1 - Year" type="number" min="1950" max="2028" placeholder="2023" required>
+                </div>
+                <div class="field">
+                  <label>Make <span class="req">*</span></label>
+                  <input name="Vehicle 1 - Make" type="text" placeholder="Toyota" required>
+                </div>
+                <div class="field">
+                  <label>Model <span class="req">*</span></label>
+                  <input name="Vehicle 1 - Model" type="text" placeholder="Camry" required>
+                </div>
+                <div class="field">
+                  <label>VIN (Optional, speeds up quote)</label>
+                  <input name="Vehicle 1 - VIN" type="text" maxlength="17" placeholder="17-character VIN">
+                </div>
+                <div class="field">
+                  <label>Primary Use</label>
+                  <select name="Vehicle 1 - Primary Use">
+                    <option>Commute (Work/School)</option>
+                    <option>Pleasure / Personal</option>
+                    <option>Business / Rideshare</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Ownership</label>
+                  <select name="Vehicle 1 - Ownership">
+                    <option>Owned (Paid Off)</option>
+                    <option>Financed / Loan</option>
+                    <option>Leased</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Coverage Desired</label>
+                  <select name="Vehicle 1 - Coverage">
+                    <option>Full Coverage (Comprehensive &amp; Collision)</option>
+                    <option>PLPD / Liability Only</option>
+                    <option>Not Sure - Recommend Best Option</option>
+                  </select>
+                </div>
+                <div class="field">
+                  <label>Est. Annual Mileage</label>
+                  <input name="Vehicle 1 - Annual Mileage" type="text" placeholder="e.g., 12,000 miles">
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">3</span>Drivers &amp; Driving History</h3>
+            <button type="button" class="btn btn-subtle" id="addDriverBtn">+ Add Additional Driver</button>
+          </div>
+          <div class="field-grid" style="margin-bottom:16px">
+            <div class="field">
+              <label for="auto-license">Primary Driver License Status</label>
+              <select id="auto-license" name="Primary Driver License Status">
+                <option>Valid Michigan License</option>
+                <option>Valid Out-of-State License</option>
+                <option>Permit / New Driver</option>
+                <option>Suspended / SR-22 Needed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="auto-incidents">Accidents or Tickets (Past 3 Years)</label>
+              <select id="auto-incidents" name="Accidents or Tickets (Past 3 Years)">
+                <option>None</option>
+                <option>1 Ticket or Minor Violation</option>
+                <option>1 At-Fault Accident</option>
+                <option>2+ Incidents (Describe in Notes)</option>
+              </select>
+            </div>
+          </div>
+          <div class="repeat-list" id="driverList"></div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">4</span>Current Insurance &amp; Michigan Coverage Options</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="auto-insured">Currently Insured?</label>
+              <select id="auto-insured" name="Currently Insured">
+                <option>Yes - Continuous Coverage</option>
+                <option>No - Currently Uninsured / Lapse</option>
+                <option>First-Time Vehicle Purchase</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="auto-carrier">Current Insurance Carrier</label>
+              <input id="auto-carrier" name="Current Carrier" type="text" placeholder="e.g., Progressive, AAA, None">
+            </div>
+            <div class="field">
+              <label for="auto-effective">Desired Policy Start Date</label>
+              <input id="auto-effective" name="Desired Start Date" type="date">
+            </div>
+            <div class="field">
+              <label for="auto-pip">Michigan PIP Medical Choice</label>
+              <select id="auto-pip" name="Michigan PIP Preference">
+                <option>Not Sure - Please Explain Options</option>
+                <option>Unlimited PIP Medical</option>
+                <option>$500,000 PIP Limit</option>
+                <option>$250,000 PIP Limit</option>
+                <option>Qualified Health Coverage Opt-Out / Exclusion</option>
+                <option>Medicare Opt-Out</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="auto-deductible">Preferred Deductible</label>
+              <select id="auto-deductible" name="Preferred Deductible">
+                <option>$500</option>
+                <option>$1,000</option>
+                <option>$250</option>
+                <option>Not Sure / Compare Options</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="auto-bundle">Interested in Home / Multi-Policy Bundle?</label>
+              <select id="auto-bundle" name="Interested in Bundling">
+                <option>Yes - Quote Bundle Discount</option>
+                <option>No - Auto Only</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="auto-notes">Additional Details or Questions</label>
+              <textarea id="auto-notes" name="Additional Notes" placeholder="Include any additional vehicles, household drivers, recent incidents, or specific discounts (good student, homeowner, etc.)..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <p class="consent-note">By submitting this form, you agree that Best Choice Insurance Agency may contact you by phone, text, or email regarding your insurance quote. Please do not include sensitive financial numbers such as Social Security or credit card numbers.</p>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-red">Submit Auto Quote Form</button>
+          <button type="reset" class="btn btn-subtle">Clear Form</button>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== 2. HOME INSURANCE FORM ===================== -->
+  <section class="form-panel" id="panel-home" role="tabpanel" aria-labelledby="tab-home">
+    <div class="panel-header">
+      <div>
+        <h2>Home Insurance Quote Intake</h2>
+        <p>Share your property and coverage details for homeowners, condo, or rental property insurance in Michigan.</p>
+      </div>
+      <span class="panel-badge">Michigan Home Quote</span>
+    </div>
+    <div class="panel-body">
+      <form class="intake-form" action="https://formsubmit.co/bcia28772@gmail.com" method="POST" data-form-label="Home Insurance Quote">
+        <input type="hidden" name="_subject" value="New Home Insurance Quote Request - BCIA Website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Form Type" value="Home Insurance Quote Intake">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">1</span>Applicant Information</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="home-name">Full Name <span class="req">*</span></label>
+              <input id="home-name" name="Applicant Full Name" type="text" placeholder="Jane Doe" required>
+            </div>
+            <div class="field">
+              <label for="home-dob">Date of Birth <span class="req">*</span></label>
+              <input id="home-dob" name="Date of Birth" type="date" required>
+            </div>
+            <div class="field">
+              <label for="home-phone">Phone Number <span class="req">*</span></label>
+              <input id="home-phone" name="Phone Number" type="tel" placeholder="(586) 555-0199" required>
+            </div>
+            <div class="field">
+              <label for="home-email">Email Address <span class="req">*</span></label>
+              <input id="home-email" name="Email Address" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field full">
+              <label for="home-coapplicant">Co-Applicant / Spouse Name (Optional)</label>
+              <input id="home-coapplicant" name="Co-Applicant Name" type="text" placeholder="If applicable">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">2</span>Property Details</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field full">
+              <label for="home-address">Property Street Address <span class="req">*</span></label>
+              <input id="home-address" name="Property Address" type="text" placeholder="1234 Oak Ave" required>
+            </div>
+            <div class="field">
+              <label for="home-city">City <span class="req">*</span></label>
+              <input id="home-city" name="City" type="text" placeholder="Warren" required>
+            </div>
+            <div class="field">
+              <label for="home-zip">ZIP Code <span class="req">*</span></label>
+              <input id="home-zip" name="ZIP Code" type="text" placeholder="48092" required>
+            </div>
+            <div class="field">
+              <label for="home-type">Property Type <span class="req">*</span></label>
+              <select id="home-type" name="Property Type" required>
+                <option value="">Select...</option>
+                <option>Single-Family Home</option>
+                <option>Condominium / Townhouse</option>
+                <option>Multi-Family (2-4 Units)</option>
+                <option>Manufactured / Mobile Home</option>
+                <option>Renters Insurance</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="home-occupancy">Occupancy <span class="req">*</span></label>
+              <select id="home-occupancy" name="Occupancy" required>
+                <option value="">Select...</option>
+                <option>Primary Residence</option>
+                <option>Secondary / Vacation Home</option>
+                <option>Rental / Landlord Property</option>
+                <option>Vacant / Under Renovation</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="home-year">Year Built <span class="req">*</span></label>
+              <input id="home-year" name="Year Built" type="number" min="1800" max="2028" placeholder="1998" required>
+            </div>
+            <div class="field">
+              <label for="home-sqft">Approx. Square Footage</label>
+              <input id="home-sqft" name="Square Footage" type="text" placeholder="e.g., 1,850 sq ft">
+            </div>
+            <div class="field">
+              <label for="home-stories">Number of Stories</label>
+              <select id="home-stories" name="Stories">
+                <option>1 Story / Ranch</option>
+                <option>1.5 Stories / Split Level</option>
+                <option>2 Stories</option>
+                <option>3+ Stories</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="home-construction">Exterior Construction</label>
+              <select id="home-construction" name="Construction Type">
+                <option>Brick / Masonry</option>
+                <option>Vinyl / Frame Siding</option>
+                <option>Brick &amp; Frame Mix</option>
+                <option>Stucco / Stone</option>
+                <option>Other / Unsure</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="home-roof-age">Approximate Roof Age (Years)</label>
+              <input id="home-roof-age" name="Roof Age (Years)" type="text" placeholder="e.g., 6 years">
+            </div>
+            <div class="field">
+              <label for="home-basement">Basement Type</label>
+              <select id="home-basement" name="Basement">
+                <option>Finished Basement</option>
+                <option>Unfinished Basement</option>
+                <option>Crawlspace</option>
+                <option>Slab (No Basement)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">3</span>Safety Features &amp; Property Factors</h3>
+          </div>
+          <div class="check-grid" style="margin-bottom:18px">
+            <label class="check-item"><input type="checkbox" name="Safety Features" value="Smoke & CO Detectors">Smoke &amp; CO Detectors</label>
+            <label class="check-item"><input type="checkbox" name="Safety Features" value="Monitored Security Alarm">Monitored Security Alarm</label>
+            <label class="check-item"><input type="checkbox" name="Safety Features" value="Deadbolt Locks">Deadbolt Locks</label>
+            <label class="check-item"><input type="checkbox" name="Safety Features" value="Water Backup / Sump Pump">Sump Pump / Backup</label>
+            <label class="check-item"><input type="checkbox" name="Special Features" value="Swimming Pool">Swimming Pool</label>
+            <label class="check-item"><input type="checkbox" name="Special Features" value="Wood Stove / Fireplace">Fireplace / Wood Stove</label>
+            <label class="check-item"><input type="checkbox" name="Special Features" value="Trampoline">Trampoline</label>
+            <label class="check-item"><input type="checkbox" name="Special Features" value="Dog / Pets on Property">Dog(s) on Property</label>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="home-purchase">Closing / Desired Effective Date</label>
+              <input id="home-purchase" name="Desired Effective or Closing Date" type="date">
+            </div>
+            <div class="field">
+              <label for="home-deductible">Preferred Deductible</label>
+              <select id="home-deductible" name="Preferred Deductible">
+                <option>$1,000</option>
+                <option>$2,500</option>
+                <option>$500</option>
+                <option>Compare Options</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="home-carrier">Current Home Insurer (if any)</label>
+              <input id="home-carrier" name="Current Insurer" type="text" placeholder="e.g., AAA, Foremost, New Purchase">
+            </div>
+            <div class="field">
+              <label for="home-claims">Home Claims in Past 5 Years?</label>
+              <select id="home-claims" name="Claims in Past 5 Years">
+                <option>No Claims</option>
+                <option>1 Claim</option>
+                <option>2+ Claims</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="home-bundle">Bundle with Auto Insurance?</label>
+              <select id="home-bundle" name="Bundle with Auto">
+                <option>Yes - Quote Home + Auto Bundle</option>
+                <option>No - Home Only</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="home-mortgage">Mortgage / Escrowed?</label>
+              <select id="home-mortgage" name="Mortgage Status">
+                <option>Yes - Escrowed with Lender</option>
+                <option>Yes - Direct Bill</option>
+                <option>No Mortgage (Paid Off)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="home-notes">Additional Property Details</label>
+              <textarea id="home-notes" name="Additional Notes" placeholder="Share updates to roof/plumbing/electrical/heating, pet breed (if any), high-value items, or mortgage lender deadline..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <p class="consent-note">By submitting this form, you agree that Best Choice Insurance Agency may contact you regarding your home insurance quote.</p>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-red">Submit Home Quote Form</button>
+          <button type="reset" class="btn btn-subtle">Clear Form</button>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== 3. COMMERCIAL INSURANCE FORM ===================== -->
+  <section class="form-panel" id="panel-commercial" role="tabpanel" aria-labelledby="tab-commercial">
+    <div class="panel-header">
+      <div>
+        <h2>Commercial Insurance Quote Intake</h2>
+        <p>Full commercial programs including commercial property, commercial auto fleets, liability, umbrella, and workers' compensation.</p>
+      </div>
+      <span class="panel-badge">Commercial Programs</span>
+    </div>
+    <div class="panel-body">
+      <form class="intake-form" action="https://formsubmit.co/bcia28772@gmail.com" method="POST" data-form-label="Commercial Insurance Quote">
+        <input type="hidden" name="_subject" value="New Commercial Insurance Quote Request - BCIA Website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Form Type" value="Commercial Insurance Quote Intake">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">1</span>Company &amp; Contact Information</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="comm-company">Legal Business Name <span class="req">*</span></label>
+              <input id="comm-company" name="Legal Business Name" type="text" placeholder="ABC Logistics LLC" required>
+            </div>
+            <div class="field">
+              <label for="comm-dba">DBA / Trade Name (Optional)</label>
+              <input id="comm-dba" name="DBA Name" type="text" placeholder="If different from legal name">
+            </div>
+            <div class="field">
+              <label for="comm-contact">Primary Contact Name <span class="req">*</span></label>
+              <input id="comm-contact" name="Primary Contact Name" type="text" placeholder="John Smith" required>
+            </div>
+            <div class="field">
+              <label for="comm-title">Title / Role</label>
+              <input id="comm-title" name="Contact Title" type="text" placeholder="Owner, Operations Manager, etc.">
+            </div>
+            <div class="field">
+              <label for="comm-phone">Phone Number <span class="req">*</span></label>
+              <input id="comm-phone" name="Phone Number" type="tel" placeholder="(586) 555-0199" required>
+            </div>
+            <div class="field">
+              <label for="comm-email">Business Email <span class="req">*</span></label>
+              <input id="comm-email" name="Email Address" type="email" placeholder="contact@company.com" required>
+            </div>
+            <div class="field full">
+              <label for="comm-address">Primary Location Address <span class="req">*</span></label>
+              <input id="comm-address" name="Business Address" type="text" placeholder="Street, City, MI, ZIP" required>
+            </div>
+            <div class="field">
+              <label for="comm-entity">Entity Type</label>
+              <select id="comm-entity" name="Entity Type">
+                <option>LLC</option>
+                <option>Corporation (C-Corp / S-Corp)</option>
+                <option>Sole Proprietorship</option>
+                <option>Partnership</option>
+                <option>Non-Profit</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comm-years">Years in Operation <span class="req">*</span></label>
+              <input id="comm-years" name="Years in Business" type="text" placeholder="e.g., 5 years (or New Venture)" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">2</span>Commercial Coverages Needed</h3>
+          </div>
+          <div class="check-grid" style="margin-bottom:18px">
+            <label class="check-item"><input type="checkbox" name="Commercial Coverages" value="Commercial Property">Commercial Property</label>
+            <label class="check-item"><input type="checkbox" name="Commercial Coverages" value="Commercial General Liability">Commercial General Liability</label>
+            <label class="check-item"><input type="checkbox" name="Commercial Coverages" value="Commercial Auto / Fleet">Commercial Auto / Fleet</label>
+            <label class="check-item"><input type="checkbox" name="Commercial Coverages" value="Workers Compensation">Workers' Compensation</label>
+            <label class="check-item"><input type="checkbox" name="Commercial Coverages" value="Commercial Umbrella / Excess">Commercial Umbrella / Excess</label>
+            <label class="check-item"><input type="checkbox" name="Commercial Coverages" value="Inland Marine / Tools & Equipment">Inland Marine / Equipment</label>
+            <label class="check-item"><input type="checkbox" name="Commercial Coverages" value="Builders Risk / Contractors">Builders Risk / Contractors</label>
+            <label class="check-item"><input type="checkbox" name="Commercial Coverages" value="Cyber Liability">Cyber Liability</label>
+          </div>
+          <div class="field-grid">
+            <div class="field full">
+              <label for="comm-ops">Description of Operations <span class="req">*</span></label>
+              <textarea id="comm-ops" name="Description of Operations" placeholder="Briefly describe what your company does, products/services, contracting trades, or hauling/delivery radius..." required></textarea>
+            </div>
+            <div class="field">
+              <label for="comm-revenue">Estimated Annual Gross Revenue</label>
+              <input id="comm-revenue" name="Annual Gross Revenue" type="text" placeholder="e.g., $750,000">
+            </div>
+            <div class="field">
+              <label for="comm-payroll">Estimated Annual Payroll</label>
+              <input id="comm-payroll" name="Annual Payroll" type="text" placeholder="e.g., $220,000">
+            </div>
+            <div class="field">
+              <label for="comm-employees">Number of Employees (FT / PT)</label>
+              <input id="comm-employees" name="Number of Employees" type="text" placeholder="e.g., 8 FT, 3 PT">
+            </div>
+            <div class="field">
+              <label for="comm-locations">Number of Locations</label>
+              <input id="comm-locations" name="Number of Locations" type="number" min="1" value="1">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">3</span>Property, Fleet &amp; Policy History</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="comm-building">Building Owned or Leased?</label>
+              <select id="comm-building" name="Building Ownership">
+                <option>Leased Commercial Space</option>
+                <option>Owned Commercial Building</option>
+                <option>Home-Based / Mobile Operations</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="comm-propval">Building / Contents / Equipment Value</label>
+              <input id="comm-propval" name="Property and Equipment Value" type="text" placeholder="e.g., $500k building, $100k equipment">
+            </div>
+            <div class="field">
+              <label for="comm-fleet">Commercial Vehicles / Drivers (if applicable)</label>
+              <input id="comm-fleet" name="Commercial Fleet Summary" type="text" placeholder="e.g., 4 cargo vans, 5 drivers">
+            </div>
+            <div class="field">
+              <label for="comm-effective">Desired Effective / Renewal Date</label>
+              <input id="comm-effective" name="Desired Effective Date" type="date">
+            </div>
+            <div class="field">
+              <label for="comm-carrier">Current Commercial Carrier</label>
+              <input id="comm-carrier" name="Current Carrier" type="text" placeholder="Carrier name or None">
+            </div>
+            <div class="field">
+              <label for="comm-losses">Claims / Losses in Past 5 Years?</label>
+              <select id="comm-losses" name="Claims in Past 5 Years">
+                <option>None</option>
+                <option>1 Claim</option>
+                <option>2+ Claims (Explain below)</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="comm-notes">Additional Underwriting Details or Certificate Requirements</label>
+              <textarea id="comm-notes" name="Additional Notes" placeholder="Mention landlord/contract liability minimums, DOT/MC numbers (if applicable), subcontractor usage, or special equipment..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <p class="consent-note">By submitting this form, you authorize Best Choice Insurance Agency to review your commercial quote request and contact you with coverage options.</p>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-red">Submit Commercial Quote Form</button>
+          <button type="reset" class="btn btn-subtle">Clear Form</button>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== 4. BUSINESS INSURANCE FORM ===================== -->
+  <section class="form-panel" id="panel-business" role="tabpanel" aria-labelledby="tab-business">
+    <div class="panel-header">
+      <div>
+        <h2>Business Insurance Quote Intake</h2>
+        <p>Tailored protection for small and mid-sized businesses &mdash; Business Owners Policies (BOP), General Liability, E&amp;O, and more.</p>
+      </div>
+      <span class="panel-badge">Small Business Quote</span>
+    </div>
+    <div class="panel-body">
+      <form class="intake-form" action="https://formsubmit.co/bcia28772@gmail.com" method="POST" data-form-label="Business Insurance Quote">
+        <input type="hidden" name="_subject" value="New Business Insurance Quote Request - BCIA Website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Form Type" value="Business Insurance Quote Intake">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">1</span>Business &amp; Owner Profile</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="biz-name">Business Name <span class="req">*</span></label>
+              <input id="biz-name" name="Business Name" type="text" placeholder="Your Business Name" required>
+            </div>
+            <div class="field">
+              <label for="biz-owner">Owner / Contact Name <span class="req">*</span></label>
+              <input id="biz-owner" name="Owner or Contact Name" type="text" placeholder="Full Name" required>
+            </div>
+            <div class="field">
+              <label for="biz-phone">Phone Number <span class="req">*</span></label>
+              <input id="biz-phone" name="Phone Number" type="tel" placeholder="(586) 555-0199" required>
+            </div>
+            <div class="field">
+              <label for="biz-email">Email Address <span class="req">*</span></label>
+              <input id="biz-email" name="Email Address" type="email" placeholder="owner@business.com" required>
+            </div>
+            <div class="field full">
+              <label for="biz-address">Business Address <span class="req">*</span></label>
+              <input id="biz-address" name="Business Address" type="text" placeholder="Street, City, MI, ZIP" required>
+            </div>
+            <div class="field">
+              <label for="biz-industry">Industry / Business Type <span class="req">*</span></label>
+              <input id="biz-industry" name="Industry / Business Type" type="text" placeholder="e.g., Retail, Restaurant, Salon, Consulting, IT" required>
+            </div>
+            <div class="field">
+              <label for="biz-structure">Business Structure</label>
+              <select id="biz-structure" name="Business Structure">
+                <option>LLC</option>
+                <option>Sole Proprietorship</option>
+                <option>S-Corp / C-Corp</option>
+                <option>Partnership</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="biz-years">Years in Business</label>
+              <input id="biz-years" name="Years in Business" type="text" placeholder="e.g., Startup / 3 years">
+            </div>
+            <div class="field">
+              <label for="biz-website">Website (Optional)</label>
+              <input id="biz-website" name="Website" type="text" placeholder="https://...">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">2</span>Operations &amp; Coverage Selection</h3>
+          </div>
+          <div class="check-grid" style="margin-bottom:18px">
+            <label class="check-item"><input type="checkbox" name="Business Coverages" value="Business Owners Policy (BOP)">Business Owners Policy (BOP)</label>
+            <label class="check-item"><input type="checkbox" name="Business Coverages" value="General Liability">General Liability</label>
+            <label class="check-item"><input type="checkbox" name="Business Coverages" value="Professional Liability (E&O)">Professional Liability (E&amp;O)</label>
+            <label class="check-item"><input type="checkbox" name="Business Coverages" value="Business Property & Inventory">Business Property &amp; Inventory</label>
+            <label class="check-item"><input type="checkbox" name="Business Coverages" value="Business Interruption">Business Interruption</label>
+            <label class="check-item"><input type="checkbox" name="Business Coverages" value="Cyber & Data Breach">Cyber &amp; Data Breach</label>
+            <label class="check-item"><input type="checkbox" name="Business Coverages" value="Workers Compensation">Workers' Compensation</label>
+            <label class="check-item"><input type="checkbox" name="Business Coverages" value="Hired / Non-Owned Auto">Hired / Non-Owned Auto</label>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="biz-revenue">Projected Annual Revenue <span class="req">*</span></label>
+              <input id="biz-revenue" name="Projected Annual Revenue" type="text" placeholder="e.g., $250,000" required>
+            </div>
+            <div class="field">
+              <label for="biz-employees">Number of Employees</label>
+              <input id="biz-employees" name="Number of Employees" type="text" placeholder="e.g., Just me / 5 employees">
+            </div>
+            <div class="field">
+              <label for="biz-limit">Desired Liability Limit</label>
+              <select id="biz-limit" name="Desired Liability Limit">
+                <option>$1,000,000 / $2,000,000 (Standard)</option>
+                <option>$2,000,000 / $4,000,000</option>
+                <option>$500,000 / $1,000,000</option>
+                <option>Not Sure - Recommend Best Option</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="biz-subs">Do You Use Subcontractors?</label>
+              <select id="biz-subs" name="Uses Subcontractors">
+                <option>No</option>
+                <option>Yes - Insured Subcontractors</option>
+                <option>Yes - Occasionally</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="biz-effective">Desired Start / Renewal Date</label>
+              <input id="biz-effective" name="Desired Start Date" type="date">
+            </div>
+            <div class="field">
+              <label for="biz-carrier">Current Insurer (if any)</label>
+              <input id="biz-carrier" name="Current Insurer" type="text" placeholder="Current carrier or New Policy">
+            </div>
+            <div class="field full">
+              <label for="biz-notes">Business Activities &amp; Special Needs</label>
+              <textarea id="biz-notes" name="Additional Notes" placeholder="Describe your services, inventory value, lease insurance requirements, or prior claims (if any)..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <p class="consent-note">By submitting this form, you agree that Best Choice Insurance Agency may contact you with personalized business insurance quotes.</p>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-red">Submit Business Quote Form</button>
+          <button type="reset" class="btn btn-subtle">Clear Form</button>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===================== 5. LIFE INSURANCE FORM ===================== -->
+  <section class="form-panel" id="panel-life" role="tabpanel" aria-labelledby="tab-life">
+    <div class="panel-header">
+      <div>
+        <h2>Life Insurance Quote Intake</h2>
+        <p>Protect your loved ones' financial future with Term Life, Whole Life, Universal Life, or Final Expense coverage.</p>
+      </div>
+      <span class="panel-badge">Life &amp; Family Protection</span>
+    </div>
+    <div class="panel-body">
+      <form class="intake-form" action="https://formsubmit.co/bcia28772@gmail.com" method="POST" data-form-label="Life Insurance Quote">
+        <input type="hidden" name="_subject" value="New Life Insurance Quote Request - BCIA Website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="Form Type" value="Life Insurance Quote Intake">
+        <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">1</span>Proposed Insured Information</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="life-name">Full Name <span class="req">*</span></label>
+              <input id="life-name" name="Full Name" type="text" placeholder="Jane Doe" required>
+            </div>
+            <div class="field">
+              <label for="life-dob">Date of Birth <span class="req">*</span></label>
+              <input id="life-dob" name="Date of Birth" type="date" required>
+            </div>
+            <div class="field">
+              <label for="life-gender">Gender (for underwriting rates) <span class="req">*</span></label>
+              <select id="life-gender" name="Gender" required>
+                <option value="">Select...</option>
+                <option>Female</option>
+                <option>Male</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="life-phone">Phone Number <span class="req">*</span></label>
+              <input id="life-phone" name="Phone Number" type="tel" placeholder="(586) 555-0199" required>
+            </div>
+            <div class="field">
+              <label for="life-email">Email Address <span class="req">*</span></label>
+              <input id="life-email" name="Email Address" type="email" placeholder="you@example.com" required>
+            </div>
+            <div class="field">
+              <label for="life-location">City &amp; ZIP Code <span class="req">*</span></label>
+              <input id="life-location" name="City and ZIP" type="text" placeholder="Warren, MI 48092" required>
+            </div>
+            <div class="field">
+              <label for="life-marital">Marital Status</label>
+              <select id="life-marital" name="Marital Status">
+                <option>Married</option>
+                <option>Single</option>
+                <option>Domestic Partner</option>
+                <option>Divorced / Widowed</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="life-occupation">Occupation</label>
+              <input id="life-occupation" name="Occupation" type="text" placeholder="e.g., Engineer, Nurse, Business Owner">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">2</span>Coverage Preferences</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="life-type">Policy Type <span class="req">*</span></label>
+              <select id="life-type" name="Life Policy Type" required>
+                <option value="">Select...</option>
+                <option>Term Life Insurance</option>
+                <option>Whole Life Insurance</option>
+                <option>Universal / Indexed Universal Life</option>
+                <option>Final Expense / Burial Insurance</option>
+                <option>Not Sure - Help Me Compare</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="life-amount">Desired Coverage Amount <span class="req">*</span></label>
+              <select id="life-amount" name="Coverage Amount" required>
+                <option value="">Select...</option>
+                <option>$50,000 - $100,000</option>
+                <option>$250,000</option>
+                <option>$500,000</option>
+                <option>$750,000</option>
+                <option>$1,000,000</option>
+                <option>$2,000,000+</option>
+                <option>Not Sure - Help Me Calculate</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="life-term">Term Length (if Term Life)</label>
+              <select id="life-term" name="Term Length">
+                <option>Not Applicable / Permanent</option>
+                <option>10-Year Term</option>
+                <option>15-Year Term</option>
+                <option>20-Year Term</option>
+                <option>30-Year Term</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="life-goal">Primary Goal</label>
+              <select id="life-goal" name="Primary Goal">
+                <option>Family &amp; Income Protection</option>
+                <option>Mortgage Protection</option>
+                <option>Final Expenses / Estate Planning</option>
+                <option>Business Key Person / Buy-Sell</option>
+                <option>Cash Value Accumulation</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-section">
+          <div class="form-section-head">
+            <h3 class="form-section-title"><span class="step-num">3</span>General Pre-Screening &amp; Contact Preferences</h3>
+          </div>
+          <div class="field-grid">
+            <div class="field">
+              <label for="life-tobacco">Tobacco or Nicotine Use (Past 12 Months)?</label>
+              <select id="life-tobacco" name="Tobacco or Nicotine Use">
+                <option>No</option>
+                <option>Yes</option>
+                <option>Occasional Cigar / Vaping</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="life-health">General Health Rating</label>
+              <select id="life-health" name="General Health Rating">
+                <option>Excellent</option>
+                <option>Very Good</option>
+                <option>Good</option>
+                <option>Fair (Managed Conditions)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="life-existing">Existing Life Insurance Policy?</label>
+              <select id="life-existing" name="Existing Life Policy">
+                <option>No</option>
+                <option>Yes - Through Employer Only</option>
+                <option>Yes - Individual Policy (Looking to Add/Replace)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="life-besttime">Preferred Contact Method &amp; Time</label>
+              <input id="life-besttime" name="Preferred Contact & Time" type="text" placeholder="e.g., Phone call after 4 PM or Email">
+            </div>
+            <div class="field full">
+              <label for="life-notes">Additional Notes or Questions</label>
+              <textarea id="life-notes" name="Additional Notes" placeholder="Let us know if you also want a quote for a spouse, children, or have a monthly budget target..."></textarea>
+            </div>
+          </div>
+        </div>
+
+        <p class="consent-note">By submitting this form, you agree that Best Choice Insurance Agency may contact you with life insurance quote options. Please avoid entering sensitive medical records or Social Security numbers online.</p>
+        <div class="submit-row">
+          <button type="submit" class="btn btn-red">Submit Life Quote Form</button>
+          <button type="reset" class="btn btn-subtle">Clear Form</button>
+        </div>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+    </div>
+  </section>
+
+  <div class="trust-strip">
+    <div class="trust-item">
+      <strong>Independent Michigan Agency</strong>
+      <span>We shop 11+ top-rated carriers including AAA, Progressive, Foremost, National General, and AMGuard.</span>
+    </div>
+    <div class="trust-item">
+      <strong>Fast Local Response</strong>
+      <span>Your completed intake goes straight to our Warren, MI office for a personalized review &mdash; usually within 24 hours.</span>
+    </div>
+    <div class="trust-item">
+      <strong>No Obligation Quotes</strong>
+      <span>Compare coverages and deductibles side-by-side with Shipu Jaigirdar and team before you decide.</span>
+    </div>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <svg viewBox="0 0 140 52" xmlns="http://www.w3.org/2000/svg" style="height:40px">
+        <path d="M30 10 C50 -4, 90 -4, 110 10" stroke="#B71C1C" stroke-width="5.5" fill="none" stroke-linecap="round"/>
+        <text x="35" y="40" font-family="'Playfair Display',Georgia,serif" font-size="32" font-weight="900" fill="#fff" letter-spacing="2">BCIA</text>
+      </svg>
+      <p>Best Choice Insurance Agency &mdash; your trusted independent insurance partner serving the entire state of Michigan.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Quote Forms</h4>
+      <a href="forms.html?type=auto">Auto Insurance Form</a>
+      <a href="forms.html?type=home">Home Insurance Form</a>
+      <a href="forms.html?type=commercial">Commercial Form</a>
+      <a href="forms.html?type=business">Business Form</a>
+      <a href="forms.html?type=life">Life Insurance Form</a>
+    </div>
+    <div class="footer-col">
+      <h4>Company</h4>
+      <a href="index.html#about">About Us</a>
+      <a href="index.html#carriers">Our Partners</a>
+      <a href="index.html#testimonials">Testimonials</a>
+      <a href="index.html#faq">FAQ</a>
+    </div>
+    <div class="footer-col">
+      <h4>Get in Touch</h4>
+      <a href="tel:5868714256">(586) 871-4256</a>
+      <a href="mailto:bcia28772@gmail.com">bcia28772@gmail.com</a>
+      <a href="index.html#contact">Warren, MI Office</a>
+    </div>
+  </div>
+  <div class="footer-bottom">&copy; 2026 Best Choice Insurance Agency. All rights reserved. | 28772 Ryan Rd, Warren, MI 48092 | Licensed in the State of Michigan</div>
+</footer>
+
+<script>
+(function(){
+  var header = document.getElementById("header");
+  window.addEventListener("scroll", function(){
+    header.classList.toggle("scrolled", window.scrollY > 20);
+  });
+
+  var menuBtn = document.getElementById("menuBtn");
+  var nav = document.getElementById("nav");
+  menuBtn.addEventListener("click", function(){
+    nav.classList.toggle("open");
+  });
+  nav.querySelectorAll("a").forEach(function(link){
+    link.addEventListener("click", function(){ nav.classList.remove("open"); });
+  });
+
+  // Tab switching with URL param/hash support
+  var validTypes = ["auto", "home", "commercial", "business", "life"];
+  var tabButtons = document.querySelectorAll(".tab-btn");
+  var panels = document.querySelectorAll(".form-panel");
+
+  function activateForm(type, updateUrl){
+    if(validTypes.indexOf(type) === -1) type = "auto";
+    tabButtons.forEach(function(btn){
+      var isMatch = btn.getAttribute("data-form") === type;
+      btn.classList.toggle("active", isMatch);
+      btn.setAttribute("aria-selected", isMatch ? "true" : "false");
+    });
+    panels.forEach(function(panel){
+      panel.classList.toggle("active", panel.id === "panel-" + type);
+    });
+    if(updateUrl && window.history && window.history.replaceState){
+      window.history.replaceState(null, "", "?type=" + type);
+    }
+  }
+
+  tabButtons.forEach(function(btn){
+    btn.addEventListener("click", function(){
+      activateForm(btn.getAttribute("data-form"), true);
+    });
+  });
+
+  var params = new URLSearchParams(window.location.search);
+  var initialType = (params.get("type") || window.location.hash.replace("#", "") || "auto").toLowerCase();
+  activateForm(initialType, false);
+
+  // Dynamic Vehicle rows
+  var vehicleCount = 1;
+  var vehicleList = document.getElementById("vehicleList");
+  document.getElementById("addVehicleBtn").addEventListener("click", function(){
+    vehicleCount++;
+    var idx = vehicleCount;
+    var card = document.createElement("div");
+    card.className = "repeat-card";
+    card.innerHTML =
+      '<div class="repeat-card-head">' +
+        '<strong>Vehicle #' + idx + '</strong>' +
+        '<button type="button" class="remove-btn">Remove</button>' +
+      '</div>' +
+      '<div class="field-grid cols-3">' +
+        '<div class="field"><label>Year <span class="req">*</span></label><input name="Vehicle ' + idx + ' - Year" type="number" min="1950" max="2028" placeholder="2021" required></div>' +
+        '<div class="field"><label>Make <span class="req">*</span></label><input name="Vehicle ' + idx + ' - Make" type="text" placeholder="Honda" required></div>' +
+        '<div class="field"><label>Model <span class="req">*</span></label><input name="Vehicle ' + idx + ' - Model" type="text" placeholder="CR-V" required></div>' +
+        '<div class="field"><label>VIN (Optional)</label><input name="Vehicle ' + idx + ' - VIN" type="text" maxlength="17" placeholder="17-character VIN"></div>' +
+        '<div class="field"><label>Primary Use</label><select name="Vehicle ' + idx + ' - Primary Use"><option>Commute (Work/School)</option><option>Pleasure / Personal</option><option>Business / Rideshare</option></select></div>' +
+        '<div class="field"><label>Coverage Desired</label><select name="Vehicle ' + idx + ' - Coverage"><option>Full Coverage (Comprehensive &amp; Collision)</option><option>PLPD / Liability Only</option><option>Not Sure - Recommend Best Option</option></select></div>' +
+      '</div>';
+    card.querySelector(".remove-btn").addEventListener("click", function(){ card.remove(); });
+    vehicleList.appendChild(card);
+  });
+
+  // Dynamic Additional Driver rows
+  var driverCount = 0;
+  var driverList = document.getElementById("driverList");
+  document.getElementById("addDriverBtn").addEventListener("click", function(){
+    driverCount++;
+    var idx = driverCount + 1;
+    var card = document.createElement("div");
+    card.className = "repeat-card";
+    card.innerHTML =
+      '<div class="repeat-card-head">' +
+        '<strong>Additional Driver #' + idx + '</strong>' +
+        '<button type="button" class="remove-btn">Remove</button>' +
+      '</div>' +
+      '<div class="field-grid cols-3">' +
+        '<div class="field"><label>Full Name <span class="req">*</span></label><input name="Driver ' + idx + ' - Full Name" type="text" placeholder="Driver Name" required></div>' +
+        '<div class="field"><label>Date of Birth <span class="req">*</span></label><input name="Driver ' + idx + ' - DOB" type="date" required></div>' +
+        '<div class="field"><label>Relationship</label><input name="Driver ' + idx + ' - Relationship" type="text" placeholder="Spouse, Child, etc."></div>' +
+      '</div>';
+    card.querySelector(".remove-btn").addEventListener("click", function(){ card.remove(); });
+    driverList.appendChild(card);
+  });
+
+  // FormSubmit AJAX handler
+  var forms = document.querySelectorAll(".intake-form");
+  forms.forEach(function(form){
+    form.addEventListener("submit", function(e){
+      e.preventDefault();
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var statusBox = form.querySelector(".form-status");
+      var originalText = submitBtn.textContent;
+      var formLabel = form.getAttribute("data-form-label") || "Quote Request";
+
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      statusBox.className = "form-status";
+      statusBox.innerHTML = "";
+
+      // Collect checkbox arrays cleanly so multiple selections combine nicely in FormSubmit
+      var raw = new FormData(form);
+      var payload = {};
+      raw.forEach(function(value, key){
+        if(!value && value !== "false") return;
+        if(payload[key] !== undefined){
+          payload[key] = payload[key] + ", " + value;
+        } else {
+          payload[key] = value;
+        }
+      });
+      if(payload["Email Address"]){
+        payload._replyto = payload["Email Address"];
+      }
+
+      fetch("https://formsubmit.co/ajax/bcia28772@gmail.com", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Accept": "application/json"
+        },
+        body: JSON.stringify(payload)
+      })
+      .then(function(res){
+        return res.json().then(function(data){ return { ok: res.ok, data: data }; });
+      })
+      .then(function(result){
+        if(result.ok && (result.data.success === "true" || result.data.success === true)){
+          statusBox.className = "form-status success";
+          statusBox.innerHTML =
+            "<h4>" + formLabel + " Received!</h4>" +
+            "<p>Thank you for contacting Best Choice Insurance Agency. Your details have been sent to our team at <strong>bcia28772@gmail.com</strong>, and we will reach out shortly. Need immediate assistance? Call <a href='tel:5868714256' style='color:inherit;font-weight:700'>(586) 871-4256</a>.</p>";
+          form.reset();
+        } else {
+          throw new Error((result.data && result.data.message) || "Submission could not be completed.");
+        }
+      })
+      .catch(function(err){
+        statusBox.className = "form-status error";
+        statusBox.innerHTML =
+          "<h4>Unable to Submit Online Right Now</h4>" +
+          "<p>" + (err && err.message ? err.message + " " : "") + "Please call us directly at <a href='tel:5868714256' style='color:inherit;font-weight:700'>(586) 871-4256</a> or email <a href='mailto:bcia28772@gmail.com' style='color:inherit;font-weight:700'>bcia28772@gmail.com</a>.</p>";
+      })
+      .finally(function(){
+        submitBtn.disabled = false;
+        submitBtn.textContent = originalText;
+        statusBox.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>
